@@ -1,21 +1,20 @@
 package com.example.demo.Model;
 
-import jakarta.persistence.*;
+
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
-
-@Entity
-@Table(name = "payments")
+@Document(collection = "payments")
 @Getter
 @Setter
 public class Payment {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID paymentId;
 
     private String merchantId;
@@ -24,10 +23,10 @@ public class Payment {
     private BigDecimal amount;
     private String currency;
 
-    @Enumerated(EnumType.STRING)
-    private PaymentMethod                                        paymentMethod;
 
-    @Enumerated(EnumType.STRING)
+    private PaymentMethod paymentMethod;
+
+
     private PaymentStatus status;
 
     private String providerReference;
@@ -45,7 +44,7 @@ public class Payment {
             BigDecimal amount,
             String currency,
             PaymentMethod paymentMethod
-    ) {
+    ) {this.paymentId = UUID.randomUUID();
         this.merchantId = merchantId;
         this.customerId = customerId;
         this.amount = amount;

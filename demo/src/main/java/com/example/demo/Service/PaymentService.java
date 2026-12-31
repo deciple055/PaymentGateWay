@@ -17,8 +17,9 @@ import java.util.UUID;
 @Service
 @Component
 public class PaymentService {
-
+    @Autowired
     private  PaymentRepository payrepo;
+    @Autowired
     private  PaymentProcess processor;
 
 

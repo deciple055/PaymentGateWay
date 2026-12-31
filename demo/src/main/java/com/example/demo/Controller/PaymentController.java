@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("payment/")
+@RequestMapping("/payment")
 public class PaymentController {
 @Autowired
    private PaymentService ps;
@@ -28,7 +28,7 @@ return ResponseEntity.status(HttpStatus.CREATED).body(pr);
         return ResponseEntity.ok(ps.getPayment(paymentId));
     }
 
-    @GetMapping
+    @GetMapping("/getAll")
     public ResponseEntity<List<PaymentResponse>> getAllPayments() {
         return ResponseEntity.ok(ps.getAllPayments());
     }
